@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V∞ CYBER KEY</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050a12;color:#e8faff;
+ font-family:Arial;text-align:center;
+ display:flex;justify-content:center;align-items:center;
+ min-height:100vh;
+}
+.panel{
+ width:90%;max-width:380px;padding:28px 20px;
+ background:#0c1725;border:1px solid #00e5ff;
+ border-radius:18px;box-shadow:0 0 25px #00dfff44;
+}
+h1{color:#00e5ff;text-shadow:0 0 15px #00e5ff}
+p{color:#9cb9c9}
+button{
+ width:100%;padding:14px;margin-top:12px;
+ background:#003e55;color:white;border:1px solid #00e5ff;
+ border-radius:9px;font-weight:bold;font-size:15px;
+}
+#key{
+ margin-top:18px;padding:14px;background:#07101b;
+ border:1px dashed #00e5ff;color:#00e5ff;
+ overflow-wrap:anywhere;
+}
+</style>
+</head>
+<body>
+<div class="panel">
+<h1>V∞ CYBER KEY</h1>
+<p>PREMIUM MEMBER ACCESS</p>
+<p>OWNER • FRIEND • MEMBER</p>
+<button onclick="generate()">GET MEMBER KEY</button>
+<div id="key">NO KEY GENERATED</div>
+<button onclick="copyKey()">COPY KEY</button>
+<p id="status">SYSTEM READY</p>
+</div>
+<script>
+let currentKey="";
+function generate(){
+ currentKey="VINF-MEMBER-"+Math.random()
+ .toString(36).substring(2,10).toUpperCase();
+ document.getElementById("key").textContent=currentKey;
+ document.getElementById("status").textContent="KEY GENERATED";
+}
+function copyKey(){
+ if(!currentKey){
+ document.getElementById("status").textContent="GENERATE KEY FIRST";
+ return;
+ }
+ navigator.clipboard.writeText(currentKey)
+ .then(()=>document.getElementById("status").textContent="KEY COPIED")
+ .catch(()=>document.getElementById("status").textContent="COPY NOT SUPPORTED");
+}
+</script>
+</body>
+</html>
